@@ -81,7 +81,7 @@
     "schemes": 
     [
         {
-            "background": "#181818",
+            "background": "#000000",
             "black": "#181818",
             "blue": "#6A9FB5",
             "brightBlack": "#6B6B6B",
@@ -113,15 +113,15 @@
             "name": "ash",
             "tab": 
             {
-                "background": "#282828FF",
+                "background": "#141414FF",
                 "iconStyle": "default",
                 "showCloseButton": "hover",
-                "unfocusedBackground": "#181818FF"
+                "unfocusedBackground": "#000000FF"
             },
             "tabRow": 
             {
-                "background": "#181818FF",
-                "unfocusedBackground": "#181818FF"
+                "background": "#000000FF",
+                "unfocusedBackground": "#000000FF"
             },
             "window": 
             {

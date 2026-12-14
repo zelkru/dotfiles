@@ -1,6 +1,6 @@
 # Windows 10 / 11
 
-Windows Terminal + PowerShell 7 + Starship, with the Ash palette (`#181818`) and
+Windows Terminal + PowerShell 7 + Starship, with the Ash palette (`#000000`) and
 `IosevkaTerm Nerd Font Mono`. Same look as the Linux setup, different tools (see
 [what differs from Linux](#what-differs-from-linux)).
 
