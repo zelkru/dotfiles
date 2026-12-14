@@ -51,15 +51,15 @@ chars = "\u001bC"
 
 # Ash palette from ash-theme/palette.md
 [colors.primary]
-background = "#181818"
+background = "#000000"
 foreground = "#d8d8d8"
 
 [colors.cursor]
-text = "#181818"
+text = "#000000"
 cursor = "#d8d8d8"
 
 [colors.selection]
-text = "#181818"
+text = "#000000"
 background = "#d8d8d8"
 
 [colors.normal]

@@ -1,12 +1,12 @@
 /* ===== Ash palette rice ===== */
 .panel-top, .panel-bottom {
-  background-color: #181818;
+  background-color: #000000;
   color: #d8d8d8;
   font-family: "IosevkaTerm Nerd Font Mono";
   font-size: 11pt;
   font-weight: normal; }
-.panel-top { box-shadow: 0 1px #282828; }
-.panel-bottom { box-shadow: 0 -1px #282828; }
+.panel-top { box-shadow: 0 1px #141414; }
+.panel-bottom { box-shadow: 0 -1px #141414; }
 
 .applet-box {
   color: #d8d8d8;
@@ -15,7 +15,7 @@
   spacing: 4px; }
 .applet-box:hover, .applet-box:checked {
   color: #f8f8f8;
-  background-color: #282828; }
+  background-color: #141414; }
 .applet-label, .applet-box .applet-label {
   font-family: "IosevkaTerm Nerd Font Mono";
   font-size: 11pt;
@@ -42,12 +42,12 @@
 .workspace-button:shaded {
   background-color: transparent; }
 .workspace-button:hover {
-  background-color: #282828;
+  background-color: #141414;
   color: #d8d8d8; }
 .workspace-button:outlined, .workspace-button:outlined:hover {
-  background-color: #282828;
+  background-color: #141414;
   border: none;
   color: #6a9fb5; }
 
 .window-list-item-box:hover, .grouped-window-list-item-box:hover {
-  background-color: #282828; }
+  background-color: #141414; }

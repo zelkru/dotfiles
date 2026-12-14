@@ -10,9 +10,9 @@ configuration {
 }
 
 * {
-    bg:        #181818;
-    raised:    #282828;
-    selection: #383838;
+    bg:        #000000;
+    raised:    #141414;
+    selection: #303030;
     fg:        #d8d8d8;
     muted:     #7f7f7f;
     accent:    #6a9fb5;

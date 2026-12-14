@@ -1,6 +1,6 @@
 # dotfiles
 
-My setup on two systems, with the same look on both: the Ash theme (`#181818`, based on
+My setup on two systems, with the same look on both: the Ash theme (`#000000`, based on
 Alacritty's default palette) and `IosevkaTerm Nerd Font Mono`.
 
 | | Folder | Guide |

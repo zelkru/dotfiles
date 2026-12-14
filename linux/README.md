@@ -1,7 +1,7 @@
 # Linux (Mint / Cinnamon)
 
 Alacritty + zellij + fish + Starship, rofi as the launcher, and a Cinnamon desktop riced with the
-Ash palette (`#181818`) and `IosevkaTerm Nerd Font Mono`. Same look as the Windows setup,
+Ash palette (`#000000`) and `IosevkaTerm Nerd Font Mono`. Same look as the Windows setup,
 different tools (see [what differs from Windows](#what-differs-from-windows)).
 
 ## Install
