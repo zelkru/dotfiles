@@ -8,3 +8,21 @@ AGENTS.md
 .agents/
 .agent/
 *.bak
+
+# Local assistant configuration and notes
+CLAUDE.local.md
+AGENTS.override.md
+GEMINI.md
+.claude/
+.codex/
+.gemini/
+.cursor/
+.cursorrules
+**/.github/copilot-instructions.md
+.mcp.json
+.mcp/
+mcp.json
+assistant-memory.md
+assistant-notes.md
+agent-memory.md
+agent-notes.md
