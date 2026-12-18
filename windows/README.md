@@ -103,6 +103,18 @@ so the real file lives with the other configs and is easy to collect. It sets up
 **Tools.** mise starts empty (install what you need with `mise use -g`); its shims are on the user PATH so any
 program finds them, not only the shell that installed them.
 
+## Fast shell, Zed and rustyfiles
+
+- **Profile speed.** The init scripts of starship and zoxide are cached in `~\.cache\pwsh` (rebuilt
+  after 14 days, or run `Update-ProfileCache` after updating either program), and Terminal-Icons
+  loads in the background right after the first prompt. `install.ps1` also turns off PowerShell's
+  update check and telemetry with user environment variables.
+- **Zed.** `config\zed\settings.json` and `keymap.json` go to `%APPDATA%\Zed`: VS Code keymap,
+  the agent panel on the right, Copilot for edit predictions (sign in once from the status bar),
+  Ash theme and Iosevka font.
+- **rustyfiles.** `install.ps1` copies the Ash theme to `%APPDATA%\rustyfiles\themes`. In
+  rustyfiles pick it once in Settings > Appearance (Theme folder: Ash, Theme: Black).
+
 ## Git, GitHub and SSH
 
 `config/git/config` has `autocrlf = true`, `longpaths`, `pull.rebase`, `push.autoSetupRemote`,
