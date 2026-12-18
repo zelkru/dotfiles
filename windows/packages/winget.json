@@ -34,19 +34,10 @@
           "PackageIdentifier": "jdx.mise"
         },
         {
-          "PackageIdentifier": "Microsoft.VisualStudioCode"
-        },
-        {
           "PackageIdentifier": "7zip.7zip"
         },
         {
           "PackageIdentifier": "Tailscale.Tailscale"
-        },
-        {
-          "PackageIdentifier": "Brave.Brave"
-        },
-        {
-          "PackageIdentifier": "Discord.Discord"
         },
         {
           "PackageIdentifier": "Docker.DockerDesktop"
@@ -56,6 +47,15 @@
         },
         {
           "PackageIdentifier": "Voidstar.FilePilot"
+        },
+        {
+          "PackageIdentifier": "jurplel.qView"
+        },
+        {
+          "PackageIdentifier": "clsid2.mpc-hc"
+        },
+        {
+          "PackageIdentifier": "LocalSend.LocalSend"
         }
       ]
     }
