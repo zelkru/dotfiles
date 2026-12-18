@@ -82,6 +82,8 @@ if (-not $Collect) {
             New-Item -ItemType Directory -Force "$env:APPDATA\rustyfiles\themes" | Out-Null
             Copy-Item "$ash\rustyfiles\Ash" "$env:APPDATA\rustyfiles\themes" -Recurse -Force
         }
+        # my rustyfiles settings (sidebar, Home, pins, theme folder); skipped while rustyfiles runs
+        & "$PSScriptRoot\config\rustyfiles\apply-settings.ps1"
     } else { Write-Warning "Ash theme not available: $ash" }
 }
 

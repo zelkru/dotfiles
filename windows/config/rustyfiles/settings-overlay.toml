@@ -1,0 +1,30 @@
+# The rustyfiles settings that are mine. apply-settings.ps1 merges these keys into
+# %APPDATA%\rustyfiles\settings.toml and leaves every other key (window size, session...) alone.
+# %USERPROFILE% is replaced with the real profile folder, so a renamed Windows user still works.
+
+# Ash theme (copied by install.ps1 from the ash repo)
+theme_folder = "Ash"
+
+# Clean sidebar and Home: no Tags, no Network, no Recent on Home; Cloud and Linux folded
+sidebar_hidden = [
+    "tags",
+    "network",
+]
+sidebar_folded = [
+    "tags",
+    "cloud",
+]
+home_hidden = [
+    "tags",
+    "recent",
+    "network",
+]
+pinned = [
+    '%USERPROFILE%\Desktop',
+    '%USERPROFILE%\Downloads',
+    '%USERPROFILE%\Documents',
+]
+
+show_hidden = true
+vertical_tabs = false
+new_tab_opens = "home"
