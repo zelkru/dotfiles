@@ -5,22 +5,49 @@ if ($env:SSH_CONNECTION -and -not ([Environment]::GetCommandLineArgs() -match '^
     Write-Host "`e[H`e[J" -NoNewline
 }
 
-if (Get-Module -ListAvailable Terminal-Icons) { Import-Module Terminal-Icons }
+# Terminal-Icons (pretty ls) costs about 0.5 s to import, so it loads in the background right after
+# the first prompt appears, and `ls` loads it on the spot if you run it before that finishes.
+$null = Register-EngineEvent PowerShell.OnIdle -MaxTriggerCount 1 -Action {
+    Import-Module Terminal-Icons -Global -ErrorAction SilentlyContinue
+}
+Remove-Item Alias:ls, Alias:dir -Force -ErrorAction SilentlyContinue   # an alias beats a function of the same name
+function ls  { Remove-Item Function:\ls, Function:\dir -ErrorAction SilentlyContinue; Import-Module Terminal-Icons -Global -ErrorAction SilentlyContinue; Get-ChildItem @args }
+function dir { Remove-Item Function:\ls, Function:\dir -ErrorAction SilentlyContinue; Import-Module Terminal-Icons -Global -ErrorAction SilentlyContinue; Get-ChildItem @args }
 
 # Opt out of telemetry (docker agent / cagent)
 $env:TELEMETRY_ENABLED = 'false'
 
 # Real pwsh profile. $PROFILE just dot-sources this file.
-# Prompt
-$env:STARSHIP_CONFIG = "$HOME\.config\starship.toml"
-if (Get-Command starship -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& starship init powershell)
+# Startup speed: the init scripts of starship and zoxide are generated once and dot-sourced from a
+# cache, instead of starting each program on every launch. The cache is rebuilt when missing or
+# older than 14 days. After updating starship or zoxide run Update-ProfileCache.
+$script:CacheDir = "$HOME\.cache\pwsh"
+function Update-ProfileCache {
+    New-Item -ItemType Directory -Force $script:CacheDir | Out-Null
+    $env:STARSHIP_CONFIG = "$HOME\.config\starship.toml"
+    try {
+        # The generated script starts starship.exe once more only to ask for the continuation prompt
+        # (0.2 s in a git repo). That call is replaced by the same text, written out.
+        $lines = @(& starship init powershell --print-full-init)
+        $from = [array]::FindIndex($lines, [Predicate[string]]{ $args[0] -like '*Set-PSReadLineOption -ContinuationPrompt ('  })
+        if ($from -ge 0) {
+            $to = $from
+            while ($lines[$to] -ne '    )') { $to++ }
+            $lines = @($lines[0..($from - 1)]) + 'Set-PSReadLineOption -ContinuationPrompt "$([char]27)[90m∙$([char]27)[0m "' + @($lines[($to + 1)..($lines.Count - 1)])
+        }
+        $lines | Out-File "$script:CacheDir\starship.ps1" -Encoding utf8NoBOM
+    } catch {}
+    try { & zoxide init powershell | Out-File "$script:CacheDir\zoxide.ps1" -Encoding utf8NoBOM } catch {}
 }
+$env:STARSHIP_CONFIG = "$HOME\.config\starship.toml"
+$probe = "$script:CacheDir\starship.ps1"
+if (-not (Test-Path $probe) -or (Get-Item $probe).LastWriteTime -lt [datetime]::Now.AddDays(-14)) { Update-ProfileCache }
+
+# Prompt
+if (Test-Path "$script:CacheDir\starship.ps1") { . "$script:CacheDir\starship.ps1" }
 
 # Smarter cd
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (zoxide init powershell | Out-String) })
-}
+if (Test-Path "$script:CacheDir\zoxide.ps1") { . "$script:CacheDir\zoxide.ps1" }
 
 # Handy aliases
 Set-Alias ff fastfetch
@@ -201,7 +228,7 @@ function base64 {
 # 7z: alias for 7-Zip
 Set-Alias 7z "C:\Program Files\7-Zip\7z.exe"
 # Syntax colors as you type (same palette as the VS Code theme) and history suggestions
-if (Get-Module -ListAvailable PSReadLine) {
+if (Get-Command Set-PSReadLineOption -ErrorAction SilentlyContinue) {
     $c = { param($hex) $r,$g,$b = [Convert]::ToInt32($hex.Substring(0,2),16),[Convert]::ToInt32($hex.Substring(2,2),16),[Convert]::ToInt32($hex.Substring(4,2),16); "`e[38;2;$r;$g;${b}m" }
     Set-PSReadLineOption -Colors @{
         Command            = & $c '6a9fb5'   # blue
