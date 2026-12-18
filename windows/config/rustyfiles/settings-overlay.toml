@@ -2,8 +2,16 @@
 # %APPDATA%\rustyfiles\settings.toml and leaves every other key (window size, session...) alone.
 # %USERPROFILE% is replaced with the real profile folder, so a renamed Windows user still works.
 
-# Ash theme (copied by install.ps1 from the ash repo)
+# Ash theme (copied by install.ps1 from the ash repo): black theme, solid background so the
+# colors show as written, Iosevka in the interface
+theme = "black"
 theme_folder = "Ash"
+backdrop = "solid"
+accent_color = "#69797E"
+font = "IosevkaTerm Nerd Font Mono"
+
+# Typing in a folder filters the list right away (what File Pilot does)
+type_to_filter = true
 
 # Clean sidebar and Home: no Tags, no Network, no Recent on Home; Cloud and Linux folded
 sidebar_hidden = [
