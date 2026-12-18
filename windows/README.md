@@ -12,34 +12,33 @@ follow [`SETUP.md`](SETUP.md). This file explains what is in the folder and how 
 ```powershell
 git clone git@github.com:zelkru/dotfiles.git C:\dev\config\dotfiles
 cd C:\dev\config\dotfiles
-pwsh ./windows/packages/install-packages.ps1   # new PC only: programs, font, VS Code context menu
+pwsh ./windows/packages/install-packages.ps1   # new PC only: programs, font, YapFast
 pwsh ./windows/install.ps1                     # repo -> system
 pwsh ./windows/install.ps1 -Collect            # system -> repo, after editing configs live
 ```
 
-Both scripts are safe to run again. After `install-packages.ps1`, open a new terminal so `code`,
-`mise` and the rest are on PATH before running `install.ps1`.
+Both scripts are safe to run again. After `install-packages.ps1`, open a new terminal so `mise`
+and the rest are on PATH before running `install.ps1`.
 
 What `install-packages.ps1` does:
 
 1. `winget import` of `packages/winget.json` (Git, GitHub CLI, PowerShell, Windows Terminal,
-   Starship, fastfetch, zoxide, mise, VS Code, 7-Zip, Tailscale, Brave, Discord, Docker Desktop,
-   lazydocker).
+   Starship, fastfetch, zoxide, mise, 7-Zip, Tailscale, Docker Desktop, lazydocker, File Pilot,
+   qView, MPC-HC, LocalSend).
 2. `install-font.ps1`: IosevkaTerm Nerd Font Mono.
-3. `install-vscode-context-menu.ps1`: the "Open with Code" Explorer menu.
+3. `install-yapfast.ps1`: downloads and starts the YapFast installer (no winget package).
 4. Installs the `Terminal-Icons` PowerShell module.
 
 What `install.ps1` does:
 
 1. Creates the [`C:\dev` folders](#dev-folder).
 2. Copies the configs listed below into place.
-3. Adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the user PATH and runs `mise install`
-   (node, java, python, pnpm, fzf).
+3. Adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the user PATH. mise installs no tools by default: add them by hand with `mise use -g`.
 4. Clones [`ash`](https://github.com/zelkru/ash) next to this repo, in
-   `C:\dev\config\ash` (same owner as `origin`), and installs the VS Code theme.
+   `C:\dev\config\ash` (same owner as `origin`), and copies its Zed theme to `%APPDATA%\Zed\themes`.
 5. Turns off Docker Desktop's start with Windows.
 
-VS Code extensions are not installed by the scripts: they come back with VS Code's own settings sync.
++'+s own settings sync.'s own settings sync.
 
 With `-Collect` only step 2 runs, in the other direction.
 
@@ -64,8 +63,7 @@ Projects live in `C:\dev`, one folder per kind of project (the `dev` command jum
 | `windows-terminal/settings.json` | Windows Terminal's `LocalState\settings.json` |
 | `packages/` | not copied, it runs winget and the font / context menu scripts |
 
-`shared/` is used as well: `starship.toml`, the global gitignore, the mise tool list and the
-VS Code settings.
+`shared/` is used as well: `starship.toml` and the global gitignore.
 
 ## Keybindings
 
@@ -102,7 +100,7 @@ so the real file lives with the other configs and is easy to collect. It sets up
 - A fix for SSH logins: sshd starts pwsh without `-NoLogo`, so the banner is erased (skipped for
   `ssh host command`).
 
-**Tools.** mise manages node, java, python, pnpm and fzf; its shims are on the user PATH so any
+**Tools.** mise starts empty (install what you need with `mise use -g`); its shims are on the user PATH so any
 program finds them, not only the shell that installed them.
 
 ## Git, GitHub and SSH
@@ -132,13 +130,13 @@ in the repo (`hooks/pre-push` blocks them); they are restored from the backup dr
 
 - `~\.ssh` keys: restored by copy from the backup drive.
 - GitHub CLI and Tailscale tokens: you sign in again.
-- Brave and Discord sync: sign in to each.
+- Helium and YapFast: sign in to each.
 - The programs themselves: installed by `packages/` (winget).
 
 ## Troubleshooting
 
-- **`code` or `mise` not found right after installing**: open a new terminal so PATH refreshes,
-  then run `install.ps1` again (it skips the mise tools when they are missing).
+- **`mise` not found right after installing**: open a new terminal so PATH refreshes,
+  then run `install.ps1` again (it skips the mise PATH step when mise is missing).
 - **Icons look like empty boxes**: the terminal is not using `IosevkaTerm Nerd Font Mono`, run
   `packages/install-font.ps1` and open a new window.
 - **A tool installed by mise is not found**: `mise doctor` should end with `No problems found`

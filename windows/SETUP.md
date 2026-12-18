@@ -45,8 +45,9 @@ Step 7 checks that it worked.
 
 ## 1. Base tools
 
-`winget` comes with the App Installer package. On a fresh Windows 10 it can be missing or too
-old: if `winget --version` fails, update **App Installer** from the Microsoft Store first.
+`winget` comes with the App Installer package. On Windows 11 IoT LTSC there is no Microsoft Store, so
+if `winget --version` fails, follow the guides in `winget\` on the backup drive (`setup\winget\`):
+`01a` (Windows PowerShell 5.1), `01b` (PowerShell 7) or `01c` (manual download from GitHub).
 
 ```powershell
 winget --version
@@ -105,13 +106,13 @@ pwsh ./windows/packages/install-packages.ps1
 ```
 
 `install-packages.ps1` installs, with `winget`: Git, GitHub CLI, PowerShell, Windows Terminal,
-Starship, fastfetch, zoxide, mise, VS Code, 7-Zip, Tailscale, Brave, Discord, Docker Desktop and
-lazydocker. Then the
-IosevkaTerm Nerd Font, the "Open with Code" Explorer menu and the Terminal-Icons module. Some
-installers ask for admin rights (UAC), accept them.
+Starship, fastfetch, zoxide, mise, 7-Zip, Tailscale, Docker Desktop, lazydocker, File Pilot,
+qView, MPC-HC and LocalSend. Then the IosevkaTerm Nerd Font, YapFast (its installer opens, it has no
+winget package) and the Terminal-Icons module. Some installers ask for admin rights (UAC), accept
+them.
 
-**Close the window and open a new one** so `code`, `mise` and the rest are on PATH. Without this,
-`install.ps1` skips the Ash theme and the mise tools.
+**Close the window and open a new one** so `mise` and the rest are on PATH. Without this,
+`install.ps1` skips the mise PATH step.
 
 ```powershell
 Set-Location "C:\dev\config\dotfiles"
@@ -119,15 +120,14 @@ pwsh ./windows/install.ps1
 ```
 
 `install.ps1` creates the `C:\dev` folders listed at the top, copies the configs into place (PowerShell profile, Starship, fastfetch, git, mise,
-Windows Terminal, VS Code settings), adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the
-user PATH and runs `mise install` (node, java, python, pnpm, fzf), clones
-`ash` (from the same GitHub owner as the dotfiles' `origin`) next to `dotfiles` and installs it into VS
-Code, and turns off Docker Desktop's start with Windows. It also installs the git hooks in `~\.config\git\hooks`, which the git config uses for every repo: pre-push checks for
+Windows Terminal), adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the user PATH (mise
+installs no tools by default: add them by hand with `mise use -g`), clones
+`ash` (from the same GitHub owner as the dotfiles' `origin`) next to `dotfiles` and copies its Zed
+theme to `%APPDATA%\Zed\themes`, and turns off Docker Desktop's start with Windows. It also installs the git hooks in `~\.config\git\hooks`, which the git config uses for every repo: pre-push checks for
 secrets and Claude attribution before a push, commit-msg checks each commit message (format,
 no em dash, no Claude attribution).
 
-Both scripts are safe to run again. VS Code extensions are not installed here: they come back
-with VS Code's own settings sync.
+Both scripts are safe to run again. Zed settings and keymap are not managed by these scripts.
 
 ## 5. Sign in to the rest
 
@@ -137,7 +137,7 @@ tailscale login
 ```
 
 In `gh auth login` pick GitHub.com, SSH, **Skip** the key upload (`id_ed25519_github` is already
-on the account), and log in with the browser. Sign in to Brave and Discord too if you use their sync, there is nothing to script for
+on the account), and log in with the browser. Sign in to Helium and YapFast too (YapFast logs in by scanning a QR code with the Discord phone app), there is nothing to script for
 either.
 
 ## 6. Optional: SSH into this PC from the other machines
@@ -166,12 +166,12 @@ The first line must print nothing. If it prints addresses and the lookup takes s
 them from an admin terminal: `netsh interface ipv6 delete dnsservers "Ethernet" all`.
 
 Then mise, in a new window: `mise doctor` must end with `No problems found` (and show
-`shims_on_path: yes`). If a tool is missing, `mise install`; if the shims are not on PATH, run
-`install.ps1` again.
+`shims_on_path: yes`). mise starts with no tools on purpose: install each one by hand when needed
+(`mise use -g node@lts`). If the shims are not on PATH, run `install.ps1` again.
 
 Open a new Windows Terminal window and check for the Ash color scheme, the IosevkaTerm font, and
-the Starship prompt showing `user@hostname`. Running `dev` should jump to `C:\dev`. VS Code
-should open with the Ash theme. A commit should show as verified once the same SSH key is also
+the Starship prompt showing `user@hostname`. Running `dev` should jump to `C:\dev`. Zed
+should offer the Ash theme. A commit should show as verified once the same SSH key is also
 added as a signing key in your GitHub account settings, which is a setting on GitHub's side and
 not something restored by any file here.
 
