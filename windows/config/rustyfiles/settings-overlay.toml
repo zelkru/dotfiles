@@ -35,4 +35,6 @@ pinned = [
 
 show_hidden = true
 vertical_tabs = false
+# Start on a new tab (not the last session) and a new tab opens Home, so Win+E lands on Home
+startup = "newtab"
 new_tab_opens = "home"
