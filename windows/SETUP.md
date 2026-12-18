@@ -122,12 +122,11 @@ pwsh ./windows/install.ps1
 Windows Terminal, VS Code settings), adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the
 user PATH and runs `mise install` (node, java, python, pnpm, fzf), clones
 `ash-theme` (from the same GitHub owner as the dotfiles' `origin`) next to `dotfiles` and installs it into VS
-Code, turns off Docker Desktop's start with Windows, and patches Discord with Vencord. It also installs the git hooks in `~\.config\git\hooks`, which the git config uses for every repo: pre-push checks for
+Code, and turns off Docker Desktop's start with Windows. It also installs the git hooks in `~\.config\git\hooks`, which the git config uses for every repo: pre-push checks for
 secrets and Claude attribution before a push, commit-msg checks each commit message (format,
 no em dash, no Claude attribution).
 
-Both scripts are safe to run again. Run `vc` (a function in the PowerShell profile) after a Discord
-update, which undoes the Vencord patch. VS Code extensions are not installed here: they come back
+Both scripts are safe to run again. VS Code extensions are not installed here: they come back
 with VS Code's own settings sync.
 
 ## 5. Sign in to the rest

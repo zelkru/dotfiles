@@ -38,7 +38,6 @@ What `install.ps1` does:
 4. Clones [`ash-theme`](https://github.com/zelkru/ash-theme) next to this repo, in
    `C:\dev\config\ash-theme` (same owner as `origin`), and installs the VS Code theme.
 5. Turns off Docker Desktop's start with Windows.
-6. Patches Discord with Vencord (run `vc` after a Discord update, which undoes the patch).
 
 VS Code extensions are not installed by the scripts: they come back with VS Code's own settings sync.
 
@@ -96,9 +95,8 @@ so the real file lives with the other configs and is easy to collect. It sets up
 
 - Starship (config from `~\.config\starship.toml`), zoxide and Terminal-Icons, each only if installed.
 - Aliases and functions: `ff` (fastfetch), `7z` (7-Zip), `dev` (go to `C:\dev`), `fp` (open the current folder, or `fp <folder>`, in File Pilot), `code` (with no
-  arguments go to `C:\dev\code`; with arguments it is still VS Code's `code`) `ep` (edit the
-  profile with `$env:EDITOR`, else VS Code, else Notepad) and `vc` (patch Discord with Vencord,
-  run it again after each Discord update).
+  arguments go to `C:\dev\code`; with arguments it is still VS Code's `code`) and `ep` (edit the
+  profile with `$env:EDITOR`, else VS Code, else Notepad).
 - Syntax colors as you type, from the same palette as the VS Code theme, and history suggestions.
 - `TELEMETRY_ENABLED=false`, so `docker agent` does not send telemetry.
 - A fix for SSH logins: sshd starts pwsh without `-NoLogo`, so the banner is erased (skipped for
@@ -141,7 +139,6 @@ in the repo (`hooks/pre-push` blocks them); they are restored from the backup dr
 
 - **`code` or `mise` not found right after installing**: open a new terminal so PATH refreshes,
   then run `install.ps1` again (it skips the mise tools when they are missing).
-- **Discord lost its Vencord patch**: Discord updated itself, run `vc`.
 - **Icons look like empty boxes**: the terminal is not using `IosevkaTerm Nerd Font Mono`, run
   `packages/install-font.ps1` and open a new window.
 - **A tool installed by mise is not found**: `mise doctor` should end with `No problems found`
