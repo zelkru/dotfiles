@@ -24,7 +24,7 @@ What `install.sh` does, in order:
    shared tools (node, java, python, pnpm, fzf).
 3. Downloads IosevkaTerm Nerd Font Mono (Regular, Bold, Italic, Bold Italic) into `~/.local/share/fonts`.
 4. Copies the configs and scripts listed below, installs the Ash VS Code theme from
-   [`ash-theme`](https://github.com/zelkru/ash-theme).
+   [`ash`](https://github.com/zelkru/ash).
 5. Downloads the zjstatus plugin for zellij and pre-grants its permissions.
 6. Adds a snippet to `~/.bashrc` that starts fish (bash stays the login shell).
 7. Runs `cinnamon/apply.sh` (theme, top bar, keybindings, fonts, workspaces).
@@ -90,7 +90,7 @@ creates the applet settings files after an applet has loaded once.
 one-line [zjstatus](https://github.com/dj95/zjstatus) bar that only shows tab numbers, no session
 name and no hint bar. `Alt + /` runs `bin/zj-hints`, which sends text to the right side of that
 bar and clears it on the next press. zellij is set to quit (not detach) when the window closes, so
-sessions do not pile up. Alacritty's colors are written out in full from `ash-theme/palette.md`.
+sessions do not pile up. Alacritty's colors are written out in full from `ash/palette.md`.
 
 **Key translation.** Terminals cannot tell `Ctrl+Tab` or `Ctrl+Shift+T` apart from plain keys.
 `alacritty.toml` rewrites them to `Alt` sequences that zellij and fish bind (for example
@@ -151,8 +151,8 @@ entry and has to be added by hand. Private keys and `allowed_signers` are never 
 ## Not included
 
 - `~/.ssh` keys and `allowed_signers`.
-- Browser themes: load `ash-theme/brave` and `ash-theme/firefox` by hand from the browser.
-- Discord's Custom CSS comes from `ash-theme/discord`. The VS Code theme is installed by `install.sh`.
+- Browser themes: load `ash/brave` and `ash/firefox` by hand from the browser.
+- Discord's Custom CSS comes from `ash/discord`. The VS Code theme is installed by `install.sh`.
 - The base Cinnamon theme (`Mint-Y-Dark-Red`), it ships with Mint; only the overrides are here.
 
 ## Troubleshooting

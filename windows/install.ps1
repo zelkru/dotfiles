@@ -8,7 +8,7 @@ param([switch]$Collect)
 # $PSScriptRoot is windows/; shared/ lives next to it
 $root = Split-Path $PSScriptRoot -Parent
 
-# Dev folder layout: one folder per kind of project. config\ holds this repo and ash-theme.
+# Dev folder layout: one folder per kind of project. config\ holds this repo and ash.
 if (-not $Collect) {
     foreach ($d in 'config', 'code') {
         New-Item -ItemType Directory -Force "C:\dev\$d" | Out-Null
@@ -70,9 +70,9 @@ if (-not $Collect) {
 
 # Ash theme for VS Code: its own public repo, cloned next to this one and kept up to date
 if (-not $Collect) {
-    $ash = Join-Path (Split-Path $root -Parent) 'ash-theme'
+    $ash = Join-Path (Split-Path $root -Parent) 'ash'
     # same owner as this repo's origin, so a renamed GitHub account needs no edit here
-    $ashUrl = (git -C $root remote get-url origin) -replace '[^/:]+$', 'ash-theme.git'
+    $ashUrl = (git -C $root remote get-url origin) -replace '[^/:]+$', 'ash.git'
     if (Test-Path "$ash\.git") { git -C $ash pull --ff-only -q } else { git clone -q $ashUrl $ash }
     if (Test-Path "$ash\vscode\install.ps1") { & "$ash\vscode\install.ps1" } else { Write-Warning "Ash theme not available: $ash" }
 }

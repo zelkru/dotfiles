@@ -35,8 +35,8 @@ What `install.ps1` does:
 2. Copies the configs listed below into place.
 3. Adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the user PATH and runs `mise install`
    (node, java, python, pnpm, fzf).
-4. Clones [`ash-theme`](https://github.com/zelkru/ash-theme) next to this repo, in
-   `C:\dev\config\ash-theme` (same owner as `origin`), and installs the VS Code theme.
+4. Clones [`ash`](https://github.com/zelkru/ash) next to this repo, in
+   `C:\dev\config\ash` (same owner as `origin`), and installs the VS Code theme.
 5. Turns off Docker Desktop's start with Windows.
 
 VS Code extensions are not installed by the scripts: they come back with VS Code's own settings sync.
@@ -49,7 +49,7 @@ Projects live in `C:\dev`, one folder per kind of project (the `dev` command jum
 
 | Folder | For |
 |---|---|
-| `config` | this repo (`config\dotfiles`) and `config\ash-theme` |
+| `config` | this repo (`config\dotfiles`) and `config\ash` |
 | `code` | personal projects |
 
 ## Layout

@@ -110,11 +110,11 @@ git -C "$root" config --unset core.hooksPath 2>/dev/null || true   # the global 
 [ -n "$m" ] && "$m" install
 
 # Ash theme for VS Code: its own public repo, cloned next to this one and kept up to date
-ash="$(dirname "$root")/ash-theme"
+ash="$(dirname "$root")/ash"
 if [ -d "$ash/.git" ]; then git -C "$ash" pull --ff-only -q || echo "could not update $ash"
 else
     # same owner as this repo's origin, so a renamed GitHub account needs no edit here
-    git clone -q "$(git -C "$root" remote get-url origin | sed -E 's#[^/:]+$#ash-theme.git#')" "$ash" || true
+    git clone -q "$(git -C "$root" remote get-url origin | sed -E 's#[^/:]+$#ash.git#')" "$ash" || true
 fi
 [ -x "$ash/vscode/install.sh" ] && "$ash/vscode/install.sh" || echo "Ash theme not available: $ash"
 

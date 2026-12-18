@@ -49,7 +49,7 @@ key = "C"
 mods = "Control|Shift"
 chars = "\u001bC"
 
-# Ash palette from ash-theme/palette.md
+# Ash palette from ash/palette.md
 [colors.primary]
 background = "#000000"
 foreground = "#d8d8d8"

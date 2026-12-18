@@ -7,7 +7,7 @@ Projects live in `C:\dev`, one folder per kind of project. The `dev` shell short
 
 ```
 C:\dev\
-  config\       this repo (config\dotfiles) and ash-theme (config\ash-theme)
+  config\       this repo (config\dotfiles) and ash (config\ash)
   code\         personal projects
 ```
 
@@ -121,7 +121,7 @@ pwsh ./windows/install.ps1
 `install.ps1` creates the `C:\dev` folders listed at the top, copies the configs into place (PowerShell profile, Starship, fastfetch, git, mise,
 Windows Terminal, VS Code settings), adds mise's shims folder (`%LOCALAPPDATA%\mise\shims`) to the
 user PATH and runs `mise install` (node, java, python, pnpm, fzf), clones
-`ash-theme` (from the same GitHub owner as the dotfiles' `origin`) next to `dotfiles` and installs it into VS
+`ash` (from the same GitHub owner as the dotfiles' `origin`) next to `dotfiles` and installs it into VS
 Code, and turns off Docker Desktop's start with Windows. It also installs the git hooks in `~\.config\git\hooks`, which the git config uses for every repo: pre-push checks for
 secrets and Claude attribution before a push, commit-msg checks each commit message (format,
 no em dash, no Claude attribution).
