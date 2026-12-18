@@ -74,7 +74,7 @@ if (Test-Path "$HOME\.ssh\id_ed25519_github") {
     "SSH keys already present, skipping"
 } else {
     New-Item -ItemType Directory -Force "$HOME\.ssh" | Out-Null
-    Copy-Item "$backup\credentials\.ssh\*" "$HOME\.ssh\" -Force
+    Copy-Item "$backup\setup\ssh\.ssh\*" "$HOME\.ssh\" -Force
     icacls "$HOME\.ssh" /inheritance:r /grant:r "${env:USERNAME}:(OI)(CI)F" /grant:r "SYSTEM:(OI)(CI)F" | Out-Null
     Get-ChildItem "$HOME\.ssh" -File | ForEach-Object {
         icacls $_.FullName /inheritance:r /grant:r "${env:USERNAME}:F" /grant:r "SYSTEM:F" | Out-Null
@@ -85,7 +85,7 @@ if (Test-Path "$HOME\.config\git\config") {
     "Git config already present, skipping"
 } else {
     New-Item -ItemType Directory -Force "$HOME\.config\git" | Out-Null
-    Copy-Item "$backup\credentials\.config\git\*" "$HOME\.config\git\" -Force
+    Copy-Item "$backup\setup\git\*" "$HOME\.config\git\" -Force
 }
 
 ssh -T git@github.com
@@ -145,7 +145,7 @@ either.
 Windows has no SSH server by default. From an **admin** PowerShell:
 
 ```powershell
-pwsh -ExecutionPolicy Bypass -File "$backup\credentials\scripts\enable-sshd.ps1"
+pwsh -ExecutionPolicy Bypass -File "$backup\setup\ssh\enable-sshd.ps1"
 ```
 
 It installs OpenSSH Server (several silent minutes on the first step), allows port 22 only from
@@ -179,6 +179,6 @@ not something restored by any file here.
 
 Projects come back by cloning them from GitHub into the matching folder of `C:\dev` (`code`).
 
-SSH private keys never go into any git repository, only into `credentials\.ssh` on the backup
+SSH private keys never go into any git repository, only into `setup\ssh\.ssh` on the backup
 drive, restored by copy in step 3. GitHub CLI and Tailscale tokens are not stored anywhere, they
 come back by signing in again.
