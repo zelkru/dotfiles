@@ -25,11 +25,10 @@ $map = [ordered]@{
     'shared\git\allowed_signers'                 = "$HOME\.config\git\allowed_signers"
     'shared\git\ignore'                          = "$HOME\.config\git\ignore"
     'hooks'                                      = "$HOME\.config\git\hooks"
-    'shared\mise'                                 = "$HOME\.config\mise"
+    'windows\config\mise'                          = "$HOME\.config\mise"
     'windows\config\powershell'                  = "$HOME\.config\powershell"
     'shared\starship.toml'                        = "$HOME\.config\starship.toml"
     'windows\powershell\profile-stub.ps1'        = "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
-    'shared\vscode\settings.json'                = "$env:APPDATA\Code\User\settings.json"
 }
 if ($wtDir) { $map['windows\windows-terminal\settings.json'] = "$wtDir\LocalState\settings.json" }
 
@@ -49,7 +48,7 @@ foreach ($rel in $map.Keys) {
 }
 
 # mise: put its shims folder on the user PATH, so every program (not only this shell) finds the
-# node, python, java... it installs, then install the tools in shared/mise. The folder comes from
+# node, python, java... you install by hand with `mise use -g`. The folder comes from
 # LOCALAPPDATA (or MISE_DATA_DIR), so it works for any username.
 if (-not $Collect) {
     if (Get-Command mise -ErrorAction SilentlyContinue) {
@@ -62,19 +61,21 @@ if (-not $Collect) {
             Write-Host "Added to the user PATH: $shims"
         }
         if (($env:Path -split ';') -notcontains $shims) { $env:Path = "$shims;$env:Path" }
-        mise install
     } else {
         Write-Warning 'mise not found: open a new terminal after install-packages.ps1 and run this again.'
     }
 }
 
-# Ash theme for VS Code: its own public repo, cloned next to this one and kept up to date
+# Ash theme for Zed: its own public repo, cloned next to this one and kept up to date
 if (-not $Collect) {
     $ash = Join-Path (Split-Path $root -Parent) 'ash'
     # same owner as this repo's origin, so a renamed GitHub account needs no edit here
     $ashUrl = (git -C $root remote get-url origin) -replace '[^/:]+$', 'ash.git'
     if (Test-Path "$ash\.git") { git -C $ash pull --ff-only -q } else { git clone -q $ashUrl $ash }
-    if (Test-Path "$ash\vscode\install.ps1") { & "$ash\vscode\install.ps1" } else { Write-Warning "Ash theme not available: $ash" }
+    if (Test-Path "$ash\zed\ash.json") {
+        New-Item -ItemType Directory -Force "$env:APPDATA\Zed\themes" | Out-Null
+        Copy-Item "$ash\zed\ash.json" "$env:APPDATA\Zed\themes\ash.json" -Force
+    } else { Write-Warning "Ash theme not available: $ash" }
 }
 
 # Docker Desktop: never start with Windows. Its installer adds a Run entry, and the app re-adds it

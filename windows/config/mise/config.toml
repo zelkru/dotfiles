@@ -1,0 +1,2 @@
+# No tools by default: install them by hand when needed, for example `mise use -g node@lts`.
+[tools]
