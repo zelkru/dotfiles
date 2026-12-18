@@ -112,6 +112,10 @@ program finds them, not only the shell that installed them.
 - **Zed.** `config\zed\settings.json` and `keymap.json` go to `%APPDATA%\Zed`: VS Code keymap,
   the agent panel on the right, Copilot for edit predictions (sign in once from the status bar),
   Ash theme and Iosevka font.
+- **Rio** (terminal being tested, not in winget.json yet: `winget install raphamorim.rio`).
+  `config\rio\config.toml` goes to `%LOCALAPPDATA%\rio`: PowerShell 7 with the profile, starts in
+  the home folder, no close dialog, Ash colors, Iosevka, and Windows Terminal style keys
+  (Alt+Shift+D split, Alt+arrows between panes, Ctrl+Shift+W close, Ctrl+Shift+T new tab).
 - **rustyfiles.** `install.ps1` copies the Ash theme to `%APPDATA%\rustyfiles\themes`. In
   rustyfiles pick it once in Settings > Appearance (Theme folder: Ash, Theme: Black).
 

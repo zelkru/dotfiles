@@ -30,6 +30,7 @@ $map = [ordered]@{
     'shared\starship.toml'                        = "$HOME\.config\starship.toml"
     'windows\config\zed\settings.json'           = "$env:APPDATA\Zed\settings.json"
     'windows\config\zed\keymap.json'             = "$env:APPDATA\Zed\keymap.json"
+    'windows\config\rio\config.toml'             = "$env:LOCALAPPDATA\rio\config.toml"
     'windows\powershell\profile-stub.ps1'        = "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
 }
 if ($wtDir) { $map['windows\windows-terminal\settings.json'] = "$wtDir\LocalState\settings.json" }
