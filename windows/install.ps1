@@ -28,6 +28,8 @@ $map = [ordered]@{
     'windows\config\mise'                          = "$HOME\.config\mise"
     'windows\config\powershell'                  = "$HOME\.config\powershell"
     'shared\starship.toml'                        = "$HOME\.config\starship.toml"
+    'windows\config\zed\settings.json'           = "$env:APPDATA\Zed\settings.json"
+    'windows\config\zed\keymap.json'             = "$env:APPDATA\Zed\keymap.json"
     'windows\powershell\profile-stub.ps1'        = "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
 }
 if ($wtDir) { $map['windows\windows-terminal\settings.json'] = "$wtDir\LocalState\settings.json" }
@@ -75,6 +77,11 @@ if (-not $Collect) {
     if (Test-Path "$ash\zed\ash.json") {
         New-Item -ItemType Directory -Force "$env:APPDATA\Zed\themes" | Out-Null
         Copy-Item "$ash\zed\ash.json" "$env:APPDATA\Zed\themes\ash.json" -Force
+        # rustyfiles theme: then pick it in Settings > Appearance (Theme folder: Ash, Theme: Black)
+        if (Test-Path "$ash\rustyfiles\Ash") {
+            New-Item -ItemType Directory -Force "$env:APPDATA\rustyfiles\themes" | Out-Null
+            Copy-Item "$ash\rustyfiles\Ash" "$env:APPDATA\rustyfiles\themes" -Recurse -Force
+        }
     } else { Write-Warning "Ash theme not available: $ash" }
 }
 
@@ -88,4 +95,11 @@ if (-not $Collect -and (Test-Path "$env:ProgramFiles\Docker\Docker\Docker Deskto
     $s | ConvertTo-Json -Depth 10 | Set-Content $dockerSettings -Encoding utf8NoBOM
     Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Docker Desktop' -ErrorAction SilentlyContinue
     Write-Host 'Docker Desktop: autostart off'
+}
+
+# PowerShell: no update check and no telemetry. Both are read at startup, before the profile runs,
+# so they must be user environment variables.
+if (-not $Collect) {
+    [Environment]::SetEnvironmentVariable('POWERSHELL_UPDATECHECK', 'Off', 'User')
+    [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'User')
 }

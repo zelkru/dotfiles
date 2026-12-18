@@ -1,0 +1,9 @@
+// Zed keymap. The base keymap is VSCode (see settings.json), these are the extras.
+[
+  {
+    // Ctrl+K F closes the project, like "Close Folder" in VS Code
+    "bindings": {
+      "ctrl-k f": "workspace::CloseProject"
+    }
+  }
+]
