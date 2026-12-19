@@ -41,3 +41,6 @@ new_tab_opens = "home"
 
 # Delete the normal way so Windows reports a folder that is in use (fast_recycle failed silently)
 fast_recycle = false
+
+# Double click on an empty area does not go up a folder
+double_click_up = false
