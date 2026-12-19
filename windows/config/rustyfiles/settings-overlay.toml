@@ -38,3 +38,6 @@ vertical_tabs = false
 # Start on a new tab (not the last session) and a new tab opens Home, so Win+E lands on Home
 startup = "newtab"
 new_tab_opens = "home"
+
+# Delete the normal way so Windows reports a folder that is in use (fast_recycle failed silently)
+fast_recycle = false
