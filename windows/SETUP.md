@@ -106,9 +106,10 @@ pwsh ./windows/packages/install-packages.ps1
 ```
 
 `install-packages.ps1` installs, with `winget`: Git, GitHub CLI, PowerShell, Windows Terminal,
-Starship, fastfetch, zoxide, mise, 7-Zip, Tailscale, Docker Desktop, lazydocker, File Pilot,
-qView, MPC-HC and LocalSend. Then the IosevkaTerm Nerd Font, YapFast (its installer opens, it has no
-winget package) and the Terminal-Icons module. Some installers ask for admin rights (UAC), accept
+Starship, fastfetch, zoxide, mise, 7-Zip, Tailscale, Docker Desktop, lazydocker, Zed, Helium,
+qView, MPC-HC and LocalSend. Then the IosevkaTerm Nerd Font, the installers kept on the backup
+drive in `setup\installers` (LiMusic, rustyfiles and YapFast have no winget package; each one asks
+before it starts) and the Terminal-Icons module. Some installers ask for admin rights (UAC), accept
 them.
 
 **Close the window and open a new one** so `mise` and the rest are on PATH. Without this,
@@ -127,7 +128,7 @@ theme to `%APPDATA%\Zed\themes`, and turns off Docker Desktop's start with Windo
 secrets and Claude attribution before a push, commit-msg checks each commit message (format,
 no em dash, no Claude attribution).
 
-Both scripts are safe to run again. Zed settings and keymap are not managed by these scripts.
+Both scripts are safe to run again. `install.ps1` also copies the Zed settings and keymap.
 
 ## 5. Sign in to the rest
 

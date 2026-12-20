@@ -46,7 +46,10 @@
           "PackageIdentifier": "JesseDuffield.Lazydocker"
         },
         {
-          "PackageIdentifier": "Voidstar.FilePilot"
+          "PackageIdentifier": "ZedIndustries.Zed"
+        },
+        {
+          "PackageIdentifier": "ImputNet.Helium"
         },
         {
           "PackageIdentifier": "jurplel.qView"
