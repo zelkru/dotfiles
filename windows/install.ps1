@@ -27,7 +27,7 @@ $map = [ordered]@{
     'hooks'                                      = "$HOME\.config\git\hooks"
     'windows\config\mise'                          = "$HOME\.config\mise"
     'windows\config\powershell'                  = "$HOME\.config\powershell"
-    'shared\starship.toml'                        = "$HOME\.config\starship.toml"
+    'shared\starship.toml'                        = "$HOME\.config\starship\starship.toml"
     'windows\config\zed\settings.json'           = "$env:APPDATA\Zed\settings.json"
     'windows\config\zed\keymap.json'             = "$env:APPDATA\Zed\keymap.json"
     'windows\powershell\profile-stub.ps1'        = "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
@@ -109,4 +109,6 @@ if (-not $Collect -and (Test-Path "$env:ProgramFiles\Docker\Docker\Docker Deskto
 if (-not $Collect) {
     [Environment]::SetEnvironmentVariable('POWERSHELL_UPDATECHECK', 'Off', 'User')
     [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'User')
+    # Starship reads its config from its own folder inside .config
+    [Environment]::SetEnvironmentVariable('STARSHIP_CONFIG', "$HOME\.config\starship\starship.toml", 'User')
 }

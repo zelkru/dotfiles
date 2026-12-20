@@ -24,7 +24,7 @@ $env:TELEMETRY_ENABLED = 'false'
 $script:CacheDir = "$HOME\.cache\pwsh"
 function Update-ProfileCache {
     New-Item -ItemType Directory -Force $script:CacheDir | Out-Null
-    $env:STARSHIP_CONFIG = "$HOME\.config\starship.toml"
+    $env:STARSHIP_CONFIG = "$HOME\.config\starship\starship.toml"
     try {
         # The generated script starts starship.exe once more only to ask for the continuation prompt
         # (0.2 s in a git repo). That call is replaced by the same text, written out.
@@ -39,7 +39,7 @@ function Update-ProfileCache {
     } catch {}
     try { & zoxide init powershell | Out-File "$script:CacheDir\zoxide.ps1" -Encoding utf8NoBOM } catch {}
 }
-$env:STARSHIP_CONFIG = "$HOME\.config\starship.toml"
+$env:STARSHIP_CONFIG = "$HOME\.config\starship\starship.toml"
 $probe = "$script:CacheDir\starship.ps1"
 if (-not (Test-Path $probe) -or (Get-Item $probe).LastWriteTime -lt [datetime]::Now.AddDays(-14)) { Update-ProfileCache }
 
