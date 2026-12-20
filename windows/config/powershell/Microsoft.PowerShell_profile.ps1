@@ -72,16 +72,6 @@ function code {
     & (Get-Command code -CommandType Application | Select-Object -First 1).Source @args
 }
 
-# fp: open a folder in File Pilot, from any folder. `fp` opens the current folder; `fp euxora` opens
-# the path relative to the current folder (any path works, relative or absolute)
-function fp {
-    param([Parameter(ValueFromRemainingArguments)][string[]]$Path)
-    $target = if ($Path) { $Path -join ' ' } else { '.' }
-    $full = Resolve-Path -LiteralPath $target -ErrorAction SilentlyContinue
-    if (-not $full) { Write-Error "fp: path not found: $target"; return }
-    Start-Process "$env:LOCALAPPDATA\Voidstar\FilePilot\FPilot.exe" -ArgumentList "`"$($full.ProviderPath)`""
-}
-
 # tun: tunnel ports from sao to this PC, so a dev server running on sao opens at http://localhost:<port>.
 #   tun 3000            sao:3000 -> localhost:3000
 #   tun 3000 5173       several ports at once
