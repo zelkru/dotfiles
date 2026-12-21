@@ -28,9 +28,7 @@ home_hidden = [
     "network",
 ]
 pinned = [
-    '%USERPROFILE%\Desktop',
-    '%USERPROFILE%\Downloads',
-    '%USERPROFILE%\Documents',
+    'C:\dev',
 ]
 
 show_hidden = true
