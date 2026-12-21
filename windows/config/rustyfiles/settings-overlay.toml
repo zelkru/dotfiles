@@ -28,10 +28,13 @@ home_hidden = [
     "network",
 ]
 pinned = [
-    '%USERPROFILE%\Desktop',
     '%USERPROFILE%\Downloads',
-    '%USERPROFILE%\Documents',
+    '%USERPROFILE%\Desktop',
+    'C:\dev',
 ]
+
+# Bookmarks bar for my own folders (the entries are in bookmarks.json)
+bookmarks_bar = true
 
 show_hidden = true
 vertical_tabs = false

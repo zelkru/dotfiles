@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "link",
+    "name": "dev",
+    "target": "C:\\dev"
+  },
+  {
+    "kind": "link",
+    "name": "Downloads",
+    "target": "%USERPROFILE%\\Downloads"
+  }
+]

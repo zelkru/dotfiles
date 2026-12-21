@@ -31,3 +31,13 @@ $text = if ($firstTable.Success) { $text.Insert($firstTable.Index, $kept + "`n`n
 Copy-Item $SettingsPath "$SettingsPath.bak" -Force
 [IO.File]::WriteAllText($SettingsPath, $text, [Text.UTF8Encoding]::new($false))
 Write-Host "rustyfiles settings updated (backup: $SettingsPath.bak)"
+
+# My bookmarks bar entries: bookmarks.json sits next to settings.toml. %USERPROFILE% becomes the real
+# profile folder, with its backslashes doubled because the file is JSON.
+$bookmarks = Join-Path $PSScriptRoot 'bookmarks.json'
+if (Test-Path $bookmarks) {
+    $json = (Get-Content $bookmarks -Raw).Replace('%USERPROFILE%', $env:USERPROFILE.Replace('\', '\\'))
+    $target = Join-Path (Split-Path $SettingsPath) 'bookmarks.json'
+    [IO.File]::WriteAllText($target, $json, [Text.UTF8Encoding]::new($false))
+    Write-Host "rustyfiles bookmarks written: $target"
+}

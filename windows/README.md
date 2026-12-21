@@ -113,7 +113,9 @@ program finds them, not only the shell that installed them.
 - **Zed.** `config\zed\settings.json` and `keymap.json` go to `%APPDATA%\Zed`: VS Code keymap,
   the agent panel on the right, Copilot for edit predictions (sign in once from the status bar),
   Ash theme and Iosevka font.
-- **rustyfiles.** `install.ps1` copies the Ash theme to `%APPDATA%\rustyfiles\themes`. In
+- **rustyfiles.** My settings and my bookmarks bar entries (`C:\dev`, Downloads) live in
+  `config\rustyfiles\settings-overlay.toml` and `bookmarks.json`; `apply-settings.ps1` writes them
+  while rustyfiles is closed. `install.ps1` copies the Ash theme to `%APPDATA%\rustyfiles\themes`. In
   rustyfiles pick it once in Settings > Appearance (Theme folder: Ash, Theme: Black).
 
 ## Git, GitHub and SSH
