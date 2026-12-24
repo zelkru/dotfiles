@@ -7,7 +7,7 @@
 	defaultBranch = main
 
 [core]
-	editor = code --wait
+	editor = zed --wait
 	autocrlf = input
 	hooksPath = ~/.config/git/hooks
 

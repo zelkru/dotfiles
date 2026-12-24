@@ -17,7 +17,7 @@ if status is-interactive
         zoxide init fish | source
     end
 
-    # Ash palette, same as the VS Code theme and the Windows profile
+    # Ash palette, same as the Zed theme and the Windows profile
     set -g fish_color_command 6a9fb5
     set -g fish_color_param f4bf75
     set -g fish_color_quote 90a959
@@ -33,6 +33,6 @@ if status is-interactive
 
     alias ff fastfetch
     function dev; cd ~/dev; end
-    function ep; code ~/.config/fish/config.fish; end
-    set -q EDITOR; or set -gx EDITOR "code --wait"
+    function ep; zed ~/.config/fish/config.fish; end
+    set -q EDITOR; or set -gx EDITOR "zed --wait"
 end
