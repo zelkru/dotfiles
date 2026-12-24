@@ -115,6 +115,12 @@ to a shell function: it swallows every keypress.
 - The terminal shortcut uses `gtk-launch Alacritty` instead of calling `alacritty`, for the same
   focus reason.
 
+## Login screen
+
+`sudo bash system/login-screen.sh` styles the LightDM greeter with the Ash look and the current
+wallpaper. It is not run by `install.sh`. Run it again after changing the wallpaper (the greeter
+uses its own copy). Undo with `sudo rm /etc/lightdm/slick-greeter.conf`.
+
 ## Git, GitHub and SSH
 
 `config/git/config` is the Windows config adapted: `autocrlf = input`, the credential helper points to
