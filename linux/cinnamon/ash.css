@@ -3,7 +3,7 @@
   background-color: #000000;
   color: #d8d8d8;
   font-family: "IosevkaTerm Nerd Font Mono";
-  font-size: 11pt;
+  font-size: 13pt;
   font-weight: normal; }
 .panel-top { box-shadow: 0 1px #141414; }
 .panel-bottom { box-shadow: 0 -1px #141414; }
@@ -18,24 +18,24 @@
   background-color: #141414; }
 .applet-label, .applet-box .applet-label {
   font-family: "IosevkaTerm Nerd Font Mono";
-  font-size: 11pt;
+  font-size: 13pt;
   font-weight: normal;
   color: #d8d8d8; }
 .applet-label:hover, .applet-box:hover .applet-label, .applet-box:checked .applet-label {
   color: #f8f8f8; }
-.applet-icon { color: #d8d8d8; icon-size: 18px; }
-.system-status-icon { color: #d8d8d8; icon-size: 18px; padding: 0 2px; }
+.applet-icon { color: #d8d8d8; icon-size: 22px; }
+.system-status-icon { color: #d8d8d8; icon-size: 22px; padding: 0 2px; }
 .panel-status-button { font-weight: normal; color: #d8d8d8; }
 .panel-button { font-weight: normal; color: #d8d8d8; }
 
 .workspace-button {
   border: none;
   border-radius: 0;
-  width: 28px;
+  width: 34px;
   margin: 0 3px;
   padding: 0;
   font-family: "IosevkaTerm Nerd Font Mono";
-  font-size: 11pt;
+  font-size: 13pt;
   font-weight: bold;
   color: #7f7f7f;
   background-color: transparent; }

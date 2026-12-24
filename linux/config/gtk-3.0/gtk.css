@@ -1,0 +1,20 @@
+/* Ash: pure black surfaces on top of Mint-Y-Dark-Blue */
+@define-color theme_bg_color #000000;
+@define-color theme_base_color #000000;
+@define-color theme_unfocused_bg_color #000000;
+@define-color theme_unfocused_base_color #000000;
+
+.view, iconview, textview text, .sidebar, placessidebar list, .nemo-window .view {
+  background-color: #000000; }
+
+headerbar, .titlebar, .titlebar:backdrop, menubar, toolbar, statusbar, .path-bar button {
+  background-color: #000000;
+  background-image: none;
+  border-color: #141414;
+  box-shadow: none; }
+
+menu, .menu, popover, popover.background {
+  background-color: #141414; }
+
+/* The desktop window sits on top of the wallpaper: it must stay transparent */
+.nemo-desktop-window, .nemo-desktop-window .view, .nemo-desktop-window iconview, .nemo-desktop, .nemo-desktop.view { background-color: transparent; }

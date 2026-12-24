@@ -3,6 +3,7 @@ program = "@HOME@/.local/share/mise/installs/zellij/latest/zellij"
 
 [window]
 startup_mode = "Maximized"
+decorations = "None"
 padding = { x = 8, y = 6 }
 opacity = 1.0
 
