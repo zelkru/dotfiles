@@ -10,7 +10,7 @@ follow [`SETUP.md`](SETUP.md). This file explains what is in the folder and how 
 ## Install
 
 ```powershell
-git clone git@github.com:zelkru/dotfiles.git C:\dev\config\dotfiles
+git clone git@github.com:zelkru/dots.git C:\dev\config\dotfiles
 cd C:\dev\config\dotfiles
 pwsh ./windows/packages/install-packages.ps1   # new PC only: programs, font, backup-drive installers
 pwsh ./windows/install.ps1                     # repo -> system

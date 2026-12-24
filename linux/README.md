@@ -7,7 +7,7 @@ different tools (see [what differs from Windows](#what-differs-from-windows)).
 ## Install
 
 ```bash
-git clone git@github.com:zelkru/dotfiles.git ~/projects/dotfiles
+git clone git@github.com:zelkru/dots.git ~/projects/dotfiles
 cd ~/projects/dotfiles/linux
 ./install.sh             # repo -> system (asks for sudo once, for apt)
 ./install.sh --no-apt    # same, without the apt step
