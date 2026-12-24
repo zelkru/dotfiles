@@ -100,7 +100,7 @@ The `icacls` lines matter: OpenSSH refuses a private key that other accounts can
 ```powershell
 $login = [regex]::Match((ssh -T git@github.com 2>&1 | Out-String), 'Hi ([^!]+)!').Groups[1].Value
 New-Item -ItemType Directory -Force "C:\dev\config" | Out-Null
-if (Test-Path "C:\dev\config\dotfiles") { "dotfiles already cloned" } else { git clone "git@github.com:$login/dotfiles.git" "C:\dev\config\dotfiles" }
+if (Test-Path "C:\dev\config\dotfiles") { "dotfiles already cloned" } else { git clone "git@github.com:$login/dots.git" "C:\dev\config\dotfiles" }
 Set-Location "C:\dev\config\dotfiles"
 pwsh ./windows/packages/install-packages.ps1
 ```

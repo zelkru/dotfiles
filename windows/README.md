@@ -39,8 +39,6 @@ What `install.ps1` does:
    `C:\dev\config\ash` (same owner as `origin`), and copies its Zed theme to `%APPDATA%\Zed\themes`.
 5. Turns off Docker Desktop's start with Windows.
 
-+'+s own settings sync.'s own settings sync.
-
 With `-Collect` only step 2 runs, in the other direction.
 
 ## Dev folder

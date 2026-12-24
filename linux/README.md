@@ -127,13 +127,13 @@ ssh-keygen -t ed25519 -C "783613+zelkru@users.noreply.github.com" -f ~/.ssh/id_e
 gh auth login                                              # SSH, upload the key when asked
 gh auth refresh -h github.com -s admin:ssh_signing_key     # permission to add signing keys
 gh ssh-key add ~/.ssh/id_ed25519_github.pub --type signing --title "Mint (signing)"
-echo "783613+zelkru@users.noreply.github.com $(cut -d' ' -f1,2 ~/.ssh/id_ed25519_github.pub)" > ~/.ssh/allowed_signers
 ssh -T git@github.com                                      # "Hi zelkru!"
 ```
 
 `gh auth login` already uploads the key as an authentication key; the signing key is a separate
-entry and has to be added by hand. Private keys and `allowed_signers` are never in the repo
-(`hooks/pre-push` blocks them).
+entry and has to be added by hand. To verify signatures locally, add the new public key to
+`shared/git/allowed_signers`, which `install.sh` copies to `~/.config/git/`. Private keys are never
+in the repo.
 
 ## What differs from Windows
 
