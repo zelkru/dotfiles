@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""pinned-app N: focus (or launch) the Nth app pinned in the Cinnamon taskbar."""
-import json, os, re, subprocess, sys
+"""pinned-app N: focus (or launch) the Nth app listed in ~/.config/pinned-apps."""
+import os, re, subprocess, sys
 
 n = int(sys.argv[1])
 home = os.path.expanduser('~')
-cfg = json.load(open(f'{home}/.config/cinnamon/spices/grouped-window-list@cinnamon.org/2.json'))
-pinned = cfg['pinned-apps']['value']
+pinned = open(f'{home}/.config/pinned-apps').read().split()
 if n < 1 or n > len(pinned):
     sys.exit(0)
 desktop_id = pinned[n - 1]

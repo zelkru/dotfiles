@@ -1,0 +1,21 @@
+#!/bin/bash
+# Keyboard cheat sheet in rofi (Super + /). Type to filter, Escape to close.
+rofi -dmenu -i -no-custom -p "" -theme-str 'window { width: 760px; } listview { lines: 14; } entry { placeholder: "Keys..."; }' >/dev/null <<'KEYS'
+Super + Space / Super + S      Open apps
+Super + T                      Terminal
+Super + Q                      Close window
+Super + 1..4                   Go to workspace
+Super + Shift + 1..4           Send window to workspace
+Super + arrows                 Snap window
+Alt + Tab                      Switch window
+Alt + 1                        Helium
+Alt + 2                        Terminal (focus)
+Alt + 3                        Zed
+Alt + 4                        Files
+Super + Shift + L              Power menu
+Ctrl + Shift + T               Terminal: new tab
+Ctrl + Shift + W               Terminal: close pane
+Alt + Shift + D                Terminal: split
+Alt + arrows                   Terminal: move between panes
+Super + /                      This list
+KEYS
