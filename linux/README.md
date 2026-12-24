@@ -19,11 +19,11 @@ It is safe to run again. `mise` has to be installed first (https://mise.jdx.dev)
 
 What `install.sh` does, in order:
 
-1. `apt install`: alacritty, kitty, fish, rofi, gh, git, zoxide, xsel, wmctrl.
+1. `apt install`: alacritty, fish, rofi, gh, git, zoxide, xsel, wmctrl.
 2. `mise install`: starship, fastfetch, zellij (from `config/mise/conf.d/linux.toml`) plus the
    shared tools (node, java, python, pnpm, fzf).
 3. Downloads IosevkaTerm Nerd Font Mono (Regular, Bold, Italic, Bold Italic) into `~/.local/share/fonts`.
-4. Copies the configs and scripts listed below, installs the Ash VS Code theme from
+4. Copies the configs and scripts listed below, installs the Ash Zed theme from
    [`ash`](https://github.com/zelkru/ash).
 5. Downloads the zjstatus plugin for zellij and pre-grants its permissions.
 6. Adds a snippet to `~/.bashrc` that starts fish (bash stays the login shell).
@@ -36,7 +36,7 @@ creates the applet settings files after an applet has loaded once.
 
 | Repo path | Installed to |
 |---|---|
-| `config/alacritty`, `kitty`, `fish`, `zellij`, `rofi`, `fastfetch`, `fontconfig` | `~/.config/<name>` |
+| `config/alacritty`, `fish`, `zellij`, `rofi`, `fastfetch`, `fontconfig` | `~/.config/<name>` |
 | `config/git/config` | `~/.config/git/config` (the global ignore comes from `shared/git/ignore`) |
 | `config/mise/conf.d/linux.toml` | `~/.config/mise/conf.d/` |
 | `config/ssh_config` | `~/.ssh/config`, only if missing (keys are never in the repo) |
@@ -44,7 +44,7 @@ creates the applet settings files after an applet has loaded once.
 | `applications/power-menu.desktop` | `~/.local/share/applications/` (launcher behind the top bar's power button) |
 | `autostart/focus-new-windows.desktop` | `~/.config/autostart/` |
 | `system/battery-charge-limit.service` | `/etc/systemd/system/` (needs sudo, only on laptops whose firmware allows it): keeps the battery between 75% and 80%. For a full charge before a trip: `echo Standard \| sudo tee /sys/class/power_supply/BAT0/charge_types` |
-| `cinnamon/ash.css` | appended to a copy of the Mint-Y-Dark-Red Cinnamon theme, installed as `~/.themes/Ash` |
+| `cinnamon/ash.css` | appended to a copy of the Mint-Y-Dark-Blue Cinnamon theme, installed as `~/.themes/Ash` |
 | `cinnamon/apply.sh` | not copied, it runs `gsettings` / `dbus` |
 
 `shared/` is used as well: `starship.toml`, the global gitignore and the mise tool list.
@@ -56,12 +56,13 @@ creates the applet settings files after an applet has loaded once.
 | Keys | Action |
 |---|---|
 | `Super + T` or `Ctrl + Alt + T` | New terminal (Alacritty) |
-| `Super + S` | rofi launcher (apps; `Tab` switches to commands / windows) |
+| `Super + Space` or `Super + S` | rofi launcher (apps; `Tab` switches to commands / windows) |
 | `Super + Q` | Close window (`Alt + F4` still works) |
 | `Super + 1..4` | Go to workspace 1..4 |
 | `Super + Shift + 1..4` | Move the focused window to workspace 1..4 |
 | `Super + arrows` or drag a window to a screen edge/corner | Snap it to a half or quarter of the screen (edge tiling is on) |
-| `Alt + 1..4` | Focus or launch the Nth app pinned in the taskbar |
+| `Alt + 1..4` | Focus or launch the Nth app in `~/.config/pinned-apps` (Helium, Alacritty, Zed, Files) |
+| `Super + /` | Keyboard cheat sheet |
 | `Super + Shift + L` | Power menu: lock, log out, suspend, reboot, shut down (also the power button at the right end of the top bar) |
 
 ### Terminal (Alacritty, zellij, fish)
@@ -102,15 +103,15 @@ set through `fish_color_*`. `conf.d/windows-selection.fish` adds PSReadLine-styl
 to a shell function: it swallows every keypress.
 
 **Desktop.**
-- `apply.sh` builds the Cinnamon theme (a copy of Mint-Y-Dark-Red plus `ash.css`), sets
-  fonts, keybindings and workspaces, and lays out the panels: a 36 px top bar (workspaces, clock,
-  tray, bluetooth, network, sound, battery, power button) and the taskbar at the bottom, auto-hidden.
+- `apply.sh` builds the Cinnamon theme (a copy of Mint-Y-Dark-Blue plus `ash.css`), sets the wallpaper,
+  fonts, keybindings and workspaces, hides desktop icons and keeps a single 42 px top bar (workspaces,
+  clock, network, sound, battery, power button; no tray icons). There is no taskbar.
+- `config/gtk-3.0/gtk.css` turns GTK surfaces pure black.
 - `bin/focus-new-windows` runs at login and activates every new normal window. Muffin denies focus to
   apps that do not send a startup timestamp (Alacritty, for one), so new windows opened without a click.
 - `bin/power-menu` is a rofi menu (same theme) for lock, log out, suspend, reboot and shut down; the last three
   ask for confirmation. The power button in the top bar is a `panel-launchers` applet that opens it.
-- `bin/pinned-app N` reads the taskbar's pinned apps each time, so `Alt + N` follows the pinned order.
-  The taskbar applet's own `Super + N` shortcut is switched off because `Super + N` is for workspaces.
+- `bin/pinned-app N` reads `~/.config/pinned-apps`, one desktop file per line, so `Alt + N` follows that order.
 - The terminal shortcut uses `gtk-launch Alacritty` instead of calling `alacritty`, for the same
   focus reason.
 
@@ -151,9 +152,9 @@ in the repo.
 ## Not included
 
 - `~/.ssh` keys and `allowed_signers`.
-- Browser themes: load `ash/brave` and `ash/firefox` by hand from the browser.
-- Discord's Custom CSS comes from `ash/discord`. The VS Code theme is installed by `install.sh`.
-- The base Cinnamon theme (`Mint-Y-Dark-Red`), it ships with Mint; only the overrides are here.
+- Browser themes: load `ash/helium` by hand in `helium://extensions` (Helium comes from its own apt repository).
+- Discord's Custom CSS comes from `ash/discord`. The Zed theme is installed by `install.sh`.
+- The base Cinnamon theme (`Mint-Y-Dark-Blue`), it ships with Mint; only the overrides are here.
 
 ## Troubleshooting
 
@@ -161,4 +162,4 @@ in the repo.
 - **The clock or battery label look unchanged**: run `cinnamon/apply.sh` again after logging in.
 - **zellij asks to allow the plugin**: `~/.cache/zellij/permissions.kdl` lost the zjstatus entry, run `install.sh` again.
 - **Typing does nothing in a new fish**: a binding in `conf.d/windows-selection.fish` broke input; move it away and open a new terminal.
-- **`Alt + N` conflicts in Brave or VS Code**: those apps lose `Alt + 1..4`, the desktop takes them. Change the bindings in `cinnamon/apply.sh`.
+- **`Alt + N` conflicts in Helium or Zed**: those apps lose `Alt + 1..4`, the desktop takes them. Change the bindings in `cinnamon/apply.sh`.

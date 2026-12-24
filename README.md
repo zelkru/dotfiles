@@ -63,5 +63,5 @@ fine). `shared/git/ignore` is a global gitignore that also skips agent files.
 ## Not included
 
 - `~/.ssh` private keys. Each machine has its own key, see `linux/README.md`.
-- The Ash theme lives in its own public repo, [`ash`](https://github.com/zelkru/ash) (VS Code, Brave, Firefox, Discord). Both install scripts clone it next to this repo; Linux installs its VS Code theme, Windows its Zed, rustyfiles and Limusic themes.
+- The Ash theme lives in its own public repo, [`ash`](https://github.com/zelkru/ash) (VS Code, Brave, Firefox, Discord). Both install scripts clone it next to this repo; Linux installs its Zed theme, Windows its Zed, rustyfiles and Limusic themes.
 - Programs themselves: installed by `windows/packages` (winget) or `linux/install.sh` (apt, mise).
