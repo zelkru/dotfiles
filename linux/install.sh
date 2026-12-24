@@ -20,7 +20,6 @@ done
 # repo path (relative to the repo root) -> live path
 declare -a MAP=(
     "linux/config/alacritty/alacritty.toml|$HOME/.config/alacritty/alacritty.toml"
-    "linux/config/kitty/kitty.conf|$HOME/.config/kitty/kitty.conf"
     "linux/config/fish/config.fish|$HOME/.config/fish/config.fish"
     "linux/config/fish/conf.d/windows-selection.fish|$HOME/.config/fish/conf.d/windows-selection.fish"
     "linux/config/fish/functions/fastfetch.fish|$HOME/.config/fish/functions/fastfetch.fish"
@@ -42,6 +41,12 @@ declare -a MAP=(
     "linux/bin/zj-hints|$HOME/.local/bin/zj-hints"
     "linux/bin/power-menu|$HOME/.local/bin/power-menu"
     "linux/applications/power-menu.desktop|$HOME/.local/share/applications/power-menu.desktop"
+    "linux/bin/cheatsheet|$HOME/.local/bin/cheatsheet"
+    "linux/config/pinned-apps|$HOME/.config/pinned-apps"
+    "linux/config/gtk-3.0/gtk.css|$HOME/.config/gtk-3.0/gtk.css"
+    "linux/config/zed/settings.json|$HOME/.config/zed/settings.json"
+    "linux/config/zed/keymap.json|$HOME/.config/zed/keymap.json"
+    "linux/wallpaper/night.svg|$HOME/.local/share/wallpapers/night.svg"
     "linux/autostart/focus-new-windows.desktop|$HOME/.config/autostart/focus-new-windows.desktop"
 )
 
@@ -60,7 +65,7 @@ fi
 
 # --- 1. Programs (needs sudo) -------------------------------------------------------------------
 if [ "$apt" = 1 ]; then
-    sudo apt install -y alacritty kitty fish rofi gh git zoxide xsel wmctrl curl unzip
+    sudo apt install -y alacritty fish rofi gh git zoxide xsel wmctrl curl unzip
 
     # Laptops whose firmware allows it: stop charging at 80% (see linux/system/battery-charge-limit.service)
     if [ -e /sys/class/power_supply/BAT0/charge_control_end_threshold ]; then
@@ -109,14 +114,15 @@ git -C "$root" config --unset core.hooksPath 2>/dev/null || true   # the global 
 # mise tools after the config is in place
 [ -n "$m" ] && "$m" install
 
-# Ash theme for VS Code: its own public repo, cloned next to this one and kept up to date
+# Ash theme for Zed: its own public repo, cloned next to this one and kept up to date
 ash="$(dirname "$root")/ash"
 if [ -d "$ash/.git" ]; then git -C "$ash" pull --ff-only -q || echo "could not update $ash"
 else
     # same owner as this repo's origin, so a renamed GitHub account needs no edit here
     git clone -q "$(git -C "$root" remote get-url origin | sed -E 's#[^/:]+$#ash.git#')" "$ash" || true
 fi
-[ -x "$ash/vscode/install.sh" ] && "$ash/vscode/install.sh" || echo "Ash theme not available: $ash"
+if [ -f "$ash/zed/ash.json" ]; then mkdir -p "$HOME/.config/zed/themes"; cp "$ash/zed/ash.json" "$HOME/.config/zed/themes/"
+else echo "Ash theme not available: $ash"; fi
 
 # --- 5. zjstatus (the zellij tab-only bar) ------------------------------------------------------
 plugin="$HOME/.config/zellij/plugins/zjstatus.wasm"
